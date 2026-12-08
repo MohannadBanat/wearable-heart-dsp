@@ -34,7 +34,8 @@ DSP_Project_Wearable_Heart_Monitoring/
 ├── requirements.txt                          # Python package dependencies
 ├── run_pipeline.py                           # Master CLI runner (executes full pipeline + figures + benchmark)
 ├── build_notebook.py                         # Generates & executes the Jupyter Notebook in-process
-├── build_report_and_slides.py                # Builds the 11-page PDF report, Word DOCX, and PPTX
+├── build_report_and_slides.py                # Legacy builder for the first report/deck versions
+├── docs_build/                               # Current report (APA 7 template) and 15-slide deck builders
 ├── index.html                                # Interactive HTML5/Canvas DSP simulator (the live demo site)
 ├── Group1_Wearable_Heart_Monitoring.zip      # Complete submission archive (Group#_TopicName.zip)
 ├── src/
@@ -44,9 +45,10 @@ DSP_Project_Wearable_Heart_Monitoring/
 │   ├── pan_tompkins.py                       # 5-stage Pan-Tompkins QRS, PPG detector, Bland-Altman & PTT
 │   ├── github_models_benchmark.py            # Head-to-head benchmark vs. py-ecg-detectors & HeartPy
 │   ├── generate_all_figures.py               # Generates publication-quality 300-DPI figures
-│   ├── generate_slide_visuals.py             # Generates the slide-specific figures in figures/slides/
-│   ├── build_docx_academic.py                # Builds the Word technical report
-│   └── build_pptx_defense.py                 # Builds the 18-slide defense deck
+│   ├── generate_clean_figures.py             # Readable figure set used by the current report and slides
+│   ├── generate_slide_visuals.py             # Legacy slide figures (figures/slides/)
+│   ├── build_docx_academic.py                # Legacy Word report builder
+│   └── build_pptx_defense.py                 # Legacy deck builder
 ├── notebooks/
 │   └── Wearable_Heart_Monitoring_DSP_Analysis.ipynb  # Fully executed Jupyter Notebook with outputs
 ├── data/
@@ -72,10 +74,10 @@ DSP_Project_Wearable_Heart_Monitoring/
 │   ├── aau_logo.png                          # University logo used on the report and slides
 │   └── slides/                               # Slide-specific figures (slide08–slide16)
 ├── report/
-│   ├── DSP_EndTerm_Technical_Report_Topic1_Wearable_Heart_Monitoring.pdf   # 11-page PDF Technical Report
+│   ├── DSP_EndTerm_Technical_Report_Topic1_Wearable_Heart_Monitoring.pdf   # 18-page technical report (APA 7, course template)
 │   └── DSP_EndTerm_Technical_Report_Topic1_Wearable_Heart_Monitoring.docx  # Editable Word Technical Report
 └── presentation/
-    └── DSP_EndTerm_Presentation_Topic1_Wearable_Heart_Monitoring.pptx      # 18-slide 15-min Defense Deck
+    └── DSP_EndTerm_Presentation_Topic1_Wearable_Heart_Monitoring.pptx      # 15-slide, 15-minute defence deck
 ```
 
 ---

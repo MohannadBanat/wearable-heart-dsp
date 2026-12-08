@@ -36,16 +36,17 @@ from src.pan_tompkins import (
     compute_signal_metrics,
 )
 
-OUT = os.path.join(ROOT, "figures", "clean")
+K = float(os.environ.get("FIG_FONT_SCALE", "1"))  # 1.4 for the slide versions
+OUT = os.path.join(ROOT, "figures", os.environ.get("FIG_OUT", "clean"))
 os.makedirs(OUT, exist_ok=True)
 
 NAVY, TEAL, GREEN = "#0F3D5E", "#12657A", "#2A9D8F"
 RED, AMBER, GREY, LIGHT = "#C8423B", "#D97724", "#6B7B86", "#B9C6CE"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 15, "axes.titlesize": 17,
-    "axes.titleweight": "bold", "axes.labelsize": 15, "legend.fontsize": 13.5,
-    "xtick.labelsize": 13.5, "ytick.labelsize": 13.5, "axes.spines.top": False,
+    "font.family": "DejaVu Sans", "font.size": 15 * K, "axes.titlesize": 17 * K,
+    "axes.titleweight": "bold", "axes.labelsize": 15 * K, "legend.fontsize": 13.5 * K,
+    "xtick.labelsize": 13.5 * K, "ytick.labelsize": 13.5 * K, "axes.spines.top": False,
     "axes.spines.right": False, "axes.grid": True, "grid.color": "#E3E9ED",
     "grid.linewidth": 0.9, "axes.edgecolor": "#8A99A3", "savefig.dpi": 200,
     "legend.frameon": False, "axes.axisbelow": True,
@@ -84,21 +85,21 @@ win = (t >= 20.0) & (t < 24.0)
 
 # --------------------------------------------------------------- F01 pipeline
 fig, ax = plt.subplots(figsize=(W, 4.2))
-ax.set_axis_off(); ax.set_xlim(0, 10); ax.set_ylim(0, 4.2)
+ax.set_axis_off(); ax.set_xlim(-0.15, 10.1); ax.set_ylim(0, 4.2)
 def box(x, y, w, txt, col):
     ax.add_patch(FancyBboxPatch((x, y), w, 0.95, boxstyle="round,pad=0.04,rounding_size=0.12",
                                 fc=col, ec="none"))
-    ax.text(x + w / 2, y + 0.475, txt, ha="center", va="center", color="white", fontsize=13, fontweight="bold")
+    ax.text(x + w / 2, y + 0.475, txt, ha="center", va="center", color="white", fontsize=13 * K, fontweight="bold")
 def arrow(x0, x1, y):
     ax.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=2))
-ax.text(0, 3.75, "ECG branch (360 Hz)", fontsize=14, fontweight="bold", color=NAVY)
+ax.text(0, 3.75, "ECG branch (360 Hz)", fontsize=14 * K, fontweight="bold", color=NAVY)
 ecg = [("Raw ECG", GREY), ("0.5 Hz\nhigh-pass", TEAL), ("50 Hz\nnotch", TEAL), ("40 Hz\nlow-pass", TEAL), ("Pan-Tompkins\nR-peaks", NAVY)]
 xs = [0.0, 2.05, 4.1, 6.15, 8.2]
 for (txt, c), x in zip(ecg, xs):
     box(x, 2.55, 1.75, txt, c)
 for x in xs[:-1]:
     arrow(x + 1.78, x + 2.02, 3.02)
-ax.text(0, 1.55, "PPG branch (100 Hz)", fontsize=14, fontweight="bold", color=NAVY)
+ax.text(0, 1.55, "PPG branch (100 Hz)", fontsize=14 * K, fontweight="bold", color=NAVY)
 ppgb = [("Raw PPG", GREY), ("0.5–8 Hz\nband-pass", GREEN), ("Systolic\npeaks", NAVY)]
 for (txt, c), x in zip(ppgb, xs[:3]):
     box(x, 0.35, 1.75, txt, c)
@@ -124,7 +125,7 @@ ax.plot(alias["f_sub_aa"], alias["mag_sub_aa"], color=TEAL, lw=2.0, label="Low-p
 ax.set_xlim(0, 30); ax.set_xlabel("Frequency (Hz)  —  new sampling rate 60 Hz"); ax.set_ylabel("Magnitude")
 ymax = float(np.max(alias["mag_sub_naive"]))
 ax.annotate("50 Hz hum aliased\nto 10 Hz", xy=(10, ymax * 0.97), xytext=(15.5, ymax * 0.72),
-            fontsize=14, color=RED, arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.6))
+            fontsize=14 * K, color=RED, arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.6))
 top_legend(ax, 2)
 save(fig, "F03_aliasing.png")
 
@@ -148,12 +149,12 @@ a1.plot(np.real(notch["zeros"]), np.imag(notch["zeros"]), "o", ms=12, mfc="none"
 a1.plot(np.real(notch["poles"]), np.imag(notch["poles"]), "x", ms=12, color=RED, mew=2.6, label="Poles (r = 0.96)")
 a1.set_aspect("equal"); a1.set_xlim(-1.25, 1.25); a1.set_ylim(-1.25, 1.25)
 a1.set_xlabel("Real"); a1.set_ylabel("Imaginary"); a1.set_title("Z-plane")
-a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, fontsize=12.5)
+a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1, fontsize=12.5 * K)
 f = np.asarray(notch["freqs_hz"]); Hm = 20 * np.log10(np.abs(notch["H_freq"]) + 1e-12)
 a2.plot(f, Hm, color=TEAL, lw=2.2)
 a2.set_xlim(0, 100); a2.set_ylim(-45, 3)
 a2.set_xlabel("Frequency (Hz)"); a2.set_ylabel("Gain (dB)"); a2.set_title("Frequency response")
-a2.annotate(f"−3 dB width {notch['bw_3db_hz']:.2f} Hz", xy=(50, -40), xytext=(58, -30), fontsize=13.5,
+a2.annotate(f"−3 dB width {notch['bw_3db_hz']:.2f} Hz", xy=(50, -40), xytext=(58, -30), fontsize=13.5 * K,
             arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.4))
 save(fig, "F05_notch.png")
 
@@ -189,7 +190,7 @@ fig, ax = plt.subplots(figsize=(W, H))
 cols = [RED, AMBER, TEAL, NAVY]
 bars = ax.bar([s for s, _ in stages], snrs, color=cols, width=0.6)
 for b_, v in zip(bars, snrs):
-    ax.text(b_.get_x() + b_.get_width() / 2, v + (0.8 if v >= 0 else -2.2), f"{v:+.1f} dB", ha="center", fontsize=15, fontweight="bold")
+    ax.text(b_.get_x() + b_.get_width() / 2, v + (0.8 if v >= 0 else -2.2), f"{v:+.1f} dB", ha="center", fontsize=15 * K, fontweight="bold")
 ax.axhline(0, color=GREY, lw=1); ax.set_ylabel("Output SNR (dB)"); ax.set_ylim(min(snrs) - 4, max(snrs) + 4)
 ax.grid(axis="x", visible=False)
 save(fig, "F08_snr_by_stage.png")
@@ -202,7 +203,7 @@ ax.plot(f0_, m0, color=RED, lw=1.2, alpha=0.8, label="Before filtering")
 ax.plot(f1_, m1, color=NAVY, lw=1.8, label="After filtering")
 ax.set_xlim(0, 180); ax.set_xlabel("Frequency (Hz)"); ax.set_ylabel("Magnitude")
 pk = float(np.max(m0[(f0_ > 48) & (f0_ < 52)]))
-ax.annotate("50 Hz hum removed", xy=(50, pk), xytext=(70, pk * 0.85), fontsize=14, color=RED,
+ax.annotate("50 Hz hum removed", xy=(50, pk), xytext=(70, pk * 0.85), fontsize=14 * K, color=RED,
             arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.5))
 top_legend(ax, 2)
 save(fig, "F09_spectrum.png")
@@ -241,7 +242,7 @@ cols = [NAVY if "This" in l else LIGHT for l in labels]
 bars = ax.barh(labels, f1s, color=cols, height=0.6)
 for b_, r in zip(bars, rows):
     ax.text(b_.get_width() + 1.5, b_.get_y() + b_.get_height() / 2,
-            f"F1 {r['f1_score_pct']:.0f}%  ·  {r['timing_mae_ms']:.2f} ms", va="center", fontsize=13)
+            f"F1 {r['f1_score_pct']:.0f}%  ·  {r['timing_mae_ms']:.2f} ms", va="center", fontsize=13 * K)
 ax.set_xlim(0, 150); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xlabel("F1 score (%) on the raw noisy ECG")
 ax.invert_yaxis(); ax.grid(axis="y", visible=False)
 save(fig, "F12_benchmark.png")
