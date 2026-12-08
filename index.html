@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DSP Heart Demo" />
+  <title>Wearable Heart Monitoring — Interactive DSP Studio</title>
+  <meta name="description" content="Interactive DSP studio for wearable heart monitoring: live ECG/PPG filtering, 50 Hz Z-plane notch, aliasing, ADC quantization and Pan-Tompkins beat detection, running in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wearable ECG &amp; PPG DSP Studio" />
+  <meta property="og:description" content="Interactive DSP studio for wearable heart monitoring: live ECG/PPG filtering, 50 Hz Z-plane notch, aliasing, ADC quantization and Pan-Tompkins beat detection, running in your browser." />
+  <meta property="og:url" content="https://mohannadbanat.github.io/wearable-heart-dsp/" />
+  <meta property="og:image" content="https://mohannadbanat.github.io/wearable-heart-dsp/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c81'/%3E%3Cpath d='M3 17h7l2-5 4 11 3-14 3 8h7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <style>/* Tailwind CSS (compiled, inlined so the demo works offline) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0\.5{height:.125rem}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.bg-\[\#0f4c81\]{--tw-bg-opacity:1;background-color:rgb(15 76 129/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(226,232,240,.8)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-0\.5{padding-bottom:.125rem}.pb-2{padding-bottom:.5rem}.pt-1{padding-top:.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:opacity-90:hover{opacity:.9}@media (min-width:640px){.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:w-16{width:4rem}.sm\:w-fit{width:-moz-fit-content;width:fit-content}.sm\:flex-none{flex:none}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-1\.5{gap:.375rem}.sm\:gap-4{gap:1rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-1\.5{padding-top:.375rem;padding-bottom:.375rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-wrap{flex-wrap:wrap}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-3\.5{gap:.875rem}.md\:gap-5{gap:1.25rem}.md\:gap-6{gap:1.5rem}.md\:space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.md\:p-4{padding:1rem}.md\:p-5{padding:1.25rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}.\[\&\>button\]\:shrink-0>button{flex-shrink:0}.\[\&\>button\]\:whitespace-nowrap>button{white-space:nowrap}.\[\&\>button\]\:py-2>button{padding-top:.5rem;padding-bottom:.5rem}@media (min-width:768px){.md\:\[\&\>button\]\:py-1\.5>button{padding-top:.375rem;padding-bottom:.375rem}}
+</style>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-teal: #0d9488;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+    }
+    input[type="range"] {
+      accent-color: #0f4c81;
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .preset-btn {
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active {
+      background-color: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+      box-shadow: 0 1px 3px rgba(15, 76, 129, 0.25);
+    }
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+    /* ---------- Mobile / touch additions ---------- */
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+    button, label, select, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .plot { height: 220px; }
+    @media (min-width: 768px) { .plot { height: 260px; } }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    @media (pointer: coarse) {
+      input[type="range"] { height: 28px; background: transparent; }
+      input[type="checkbox"] { width: 18px; height: 18px; }
+      select { font-size: 16px !important; } /* stops iOS zoom-on-focus */
+    }
+    @media (max-width: 640px) {
+      .kpi-val { font-size: 1.2rem !important; line-height: 1.6rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 md:py-6 md:px-8">
+  <div class="max-w-6xl mx-auto space-y-3.5 md:space-y-5">
+
+    <!-- Minimal, Elegant Header & Scenario Selector -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-widest text-teal-700">
+          Al-Ahliyya Amman University • DSP End-Term Project (Topic 1)
+        </div>
+        <h1 class="text-lg md:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">
+          Wearable ECG &amp; PPG Digital Signal Processing Studio
+        </h1>
+      </div>
+
+      <!-- Clean Scenario Pills (swipe sideways on phones) -->
+      <div class="flex md:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:py-2 md:[&>button]:py-1.5" id="preset-group">
+        <button onclick="applyPreset('optimal', this)" class="preset-btn active px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+          Optimal DSP Cascade
+        </button>
+        <button onclick="applyPreset('raw', this)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+          Unfiltered Raw
+        </button>
+        <button onclick="applyPreset('aliasing', this)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+          Aliasing (M=6 → 10 Hz)
+        </button>
+        <button onclick="applyPreset('quant3bit', this)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+          3-Bit ADC Quantization
+        </button>
+        <button onclick="applyPreset('unstable', this)" class="preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100">
+          Unstable Pole (r=1.01)
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Card Key Performance Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3.5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 md:p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">ECG Signal-to-Noise Ratio</div>
+        <div id="kpi-snr" class="kpi-val text-2xl font-bold text-teal-700 mt-1">+17.07 dB</div>
+        <div id="kpi-dsnr" class="text-xs text-slate-500 mt-0.5">ΔSNR Gain: +23.05 dB</div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 md:p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Waveform Fidelity &amp; ADC</div>
+        <div id="kpi-rmse" class="kpi-val text-2xl font-bold text-slate-800 mt-1">0.028 mV</div>
+        <div id="kpi-sqnr" class="text-xs text-slate-500 mt-0.5">r = 0.990 • 16-bit (SQNR 83.3 dB)</div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 md:p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">50 Hz Z-Plane Notch Filter</div>
+        <div id="kpi-stability" class="kpi-val text-2xl font-bold text-teal-700 mt-1">BIBO Stable</div>
+        <div id="kpi-notch-bw" class="text-xs text-slate-500 mt-0.5">r = 0.96 &lt; 1 • BW = 4.58 Hz</div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 md:p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Beat Detection &amp; PPG Coupling</div>
+        <div id="kpi-f1" class="kpi-val text-2xl font-bold text-teal-700 mt-1">100.0% F₁</div>
+        <div id="kpi-hr" class="text-xs text-slate-500 mt-0.5">HR: 76.2 BPM • 5/5 beats</div>
+      </div>
+    </section>
+
+    <!-- Streamlined, Elegant Single Control Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 items-center">
+
+        <!-- 1. Filter Stages -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Conditioning Stages</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="chk-hpf" checked onchange="clearActivePreset(); updateSimulation()" class="rounded text-sky-800" />
+              <span>0.5 Hz HPF</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="chk-notch" checked onchange="clearActivePreset(); updateSimulation()" class="rounded text-sky-800" />
+              <span>50 Hz Notch</span>
+            </label>
+          </div>
+          <select id="sel-lpf" onchange="clearActivePreset(); updateSimulation()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium">
+            <option value="iir_zero" selected>LPF: 40 Hz Butterworth IIR (Zero-Phase)</option>
+            <option value="fir_linear">LPF: 40 Hz Linear-Phase FIR (Order 180)</option>
+            <option value="none">LPF: Off (Unfiltered EMG Noise)</option>
+          </select>
+        </div>
+
+        <!-- 2. Z-Plane Pole Radius -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. Notch Pole Radius r</span>
+            <span id="lbl-pole-r" class="text-xs font-mono font-semibold text-sky-900">r = 0.960</span>
+          </div>
+          <input type="range" id="rng-pole-r" min="0.80" max="1.015" step="0.005" value="0.960" oninput="clearActivePreset(); updateSimulation()" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>0.80 (Wide)</span>
+            <span>0.96 (Optimal)</span>
+            <span>1.00 (Marginal)</span>
+            <span>1.015 (Unstable)</span>
+          </div>
+        </div>
+
+        <!-- 3. ADC Bit Depth -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">3. ADC Resolution (Bits)</span>
+            <span id="lbl-bits" class="text-xs font-mono font-semibold text-sky-900">16-bit (65,536 lvls)</span>
+          </div>
+          <input type="range" id="rng-bits" min="3" max="16" step="1" value="16" oninput="clearActivePreset(); updateSimulation()" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>3-bit (Staircase)</span>
+            <span>8-bit</span>
+            <span>12-bit</span>
+            <span>16-bit</span>
+          </div>
+        </div>
+
+        <!-- 4. Sampling & Aliasing -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">4. Sampling &amp; Anti-Aliasing</div>
+          <div class="flex items-center gap-2">
+            <select id="sel-decim" onchange="clearActivePreset(); updateSimulation()" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium">
+              <option value="1" selected>M = 1 (fs = 360 Hz)</option>
+              <option value="6">M = 6 (fs' = 60 Hz)</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer whitespace-nowrap">
+              <input type="checkbox" id="chk-antialias" checked onchange="clearActivePreset(); updateSimulation()" class="rounded text-sky-800" />
+              <span>Anti-Alias LPF</span>
+            </label>
+          </div>
+          <div id="aliasing-banner" class="text-[11px] text-slate-500">
+            Nyquist satisfied (fN = 180 Hz &gt; fmax).
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- View Mode Selector Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex sm:inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-200 w-full sm:w-fit">
+        <button onclick="setViewMode('primary', this)" class="tab-btn active flex-1 sm:flex-none px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs text-slate-700">
+          <span class="sm:hidden">ECG &amp; FFT</span><span class="hidden sm:inline">Signal &amp; DFT Spectrum</span>
+        </button>
+        <button onclick="setViewMode('zplane_ppg', this)" class="tab-btn flex-1 sm:flex-none px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs text-slate-700">
+          <span class="sm:hidden">Z-Plane &amp; PPG</span><span class="hidden sm:inline">Z-Plane Stability &amp; PPG Coupling</span>
+        </button>
+        <button onclick="setViewMode('all', this)" class="tab-btn flex-1 sm:flex-none px-2 sm:px-4 py-2 sm:py-1.5 rounded-lg text-xs text-slate-700">
+          <span class="sm:hidden">All 4</span><span class="hidden sm:inline">Show All 4 Panels</span>
+        </button>
+      </div>
+
+      <!-- Noise injection sliders (full-width on phones) -->
+      <div class="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-3 sm:gap-4 text-xs text-slate-500">
+        <label class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5">
+          <span>Baseline wander</span>
+          <input type="range" id="rng-bw" min="0" max="0.9" step="0.05" value="0.45" oninput="clearActivePreset(); updateSimulation()" class="w-full sm:w-16" />
+        </label>
+        <label class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5">
+          <span>50 Hz PLI</span>
+          <input type="range" id="rng-pli" min="0" max="0.7" step="0.05" value="0.30" oninput="clearActivePreset(); updateSimulation()" class="w-full sm:w-16" />
+        </label>
+        <label class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5">
+          <span>EMG</span>
+          <input type="range" id="rng-emg" min="0" max="0.35" step="0.02" value="0.12" oninput="clearActivePreset(); updateSimulation()" class="w-full sm:w-16" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Visual Diagnostic Panels -->
+    <div id="grid-container" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 md:gap-5">
+
+      <!-- Panel 1: ECG Time-Domain & R-Peaks -->
+      <div id="panel-ecg" class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Lead-II ECG Waveform &amp; Pan-Tompkins R-Peak Detection</h2>
+            <p class="text-xs text-slate-500">Time-domain comparison (fs = 360 Hz)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
+            <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-0.5 bg-slate-400 inline-block"></span>Raw</span>
+            <span class="flex items-center gap-1 text-teal-600"><span class="w-2.5 h-0.5 bg-teal-600 inline-block"></span>Clean</span>
+            <span class="flex items-center gap-1 text-sky-800"><span class="w-2.5 h-0.5 bg-sky-800 inline-block"></span>Filtered</span>
+            <span class="flex items-center gap-1 text-rose-600">● R-Peak</span>
+          </div>
+        </div>
+        <canvas id="canvas-ecg" class="plot rounded-xl bg-slate-50/70 border border-slate-100"></canvas>
+      </div>
+
+      <!-- Panel 2: Single-Sided DFT/FFT Magnitude Spectrum -->
+      <div id="panel-fft" class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Single-Sided DFT/FFT Magnitude Spectrum |X(f)|</h2>
+            <p class="text-xs text-slate-500">Frequency-domain verification (0–175 Hz)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
+            <span class="flex items-center gap-1 text-rose-500"><span class="w-2.5 h-0.5 bg-rose-500 inline-block"></span>Before Filtering</span>
+            <span class="flex items-center gap-1 text-sky-800"><span class="w-2.5 h-0.5 bg-sky-800 inline-block"></span>After Filtering</span>
+          </div>
+        </div>
+        <canvas id="canvas-fft" class="plot rounded-xl bg-slate-50/70 border border-slate-100"></canvas>
+      </div>
+
+      <!-- Panel 3: Z-Plane Pole-Zero Diagram & Impulse Response -->
+      <div id="panel-zplane" class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Z-Plane Pole-Zero Diagram &amp; Impulse Response h[n]</h2>
+            <p class="text-xs text-slate-500">Zeros z₁,₂ = e±j50° on |z|=1; Poles p₁,₂ = r·e±j50°</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500">ω₀ = 5π/18 rad/sample</span>
+        </div>
+        <canvas id="canvas-zplane" class="plot rounded-xl bg-slate-50/70 border border-slate-100"></canvas>
+      </div>
+
+      <!-- Panel 4: Pan-Tompkins MWI Envelope & Synchronized Optical PPG -->
+      <div id="panel-ppg" class="bg-white border border-slate-200 rounded-2xl p-3.5 md:p-5 shadow-sm hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Pan-Tompkins LTI Envelope &amp; Optical PPG (100 Hz)</h2>
+            <p class="text-xs text-slate-500">54-point moving-average integrator vs. arterial pulse wave (PTT = 238.6 ms)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
+            <span class="flex items-center gap-1 text-amber-600"><span class="w-2.5 h-0.5 bg-amber-600 inline-block"></span>MWI Envelope</span>
+            <span class="flex items-center gap-1 text-teal-600"><span class="w-2.5 h-0.5 bg-teal-600 inline-block"></span>PPG (100 Hz)</span>
+          </div>
+        </div>
+        <canvas id="canvas-ppg" class="plot rounded-xl bg-slate-50/70 border border-slate-100"></canvas>
+      </div>
+
+    </div>
+
+    <nav class="flex flex-wrap justify-center gap-2 pt-1">
+      <a href="report/DSP_EndTerm_Technical_Report_Topic1_Wearable_Heart_Monitoring.pdf" class="px-3.5 py-2 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">📄 Technical report (PDF)</a>
+      <a href="presentation/DSP_EndTerm_Presentation_Topic1_Wearable_Heart_Monitoring.pptx" class="px-3.5 py-2 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">📊 Slides (PPTX)</a>
+      <a href="https://github.com/MohannadBanat/wearable-heart-dsp" class="px-3.5 py-2 rounded-full bg-[#0f4c81] text-xs font-medium text-white hover:opacity-90">💻 Source code on GitHub</a>
+    </nav>
+
+    <footer class="text-center text-[11px] text-slate-400 pt-1 pb-2 leading-relaxed">
+      Synthetic 4-s Lead-II ECG (360 Hz) &amp; PPG (100 Hz) · all filtering runs live in your browser, offline.<br class="sm:hidden" />
+      <span class="sm:hidden">Tip: turn your phone sideways for wider plots.</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const FS = 360;
+    const DURATION = 4.0;
+    const N = Math.floor(FS * DURATION);
+
+    const t = new Float64Array(N);
+    const ecgClean = new Float64Array(N);
+    const ppgClean = new Float64Array(N);
+    const rPeakIndices = [];
+    const beatTimes = [0.42, 1.21, 1.99, 2.78, 3.57];
+    const PTT_SEC = 0.2386;
+    let currentView = 'primary';
+
+    function initCleanSignals() {
+      for (let i = 0; i < N; i++) {
+        t[i] = i / FS;
+        let vEcg = 0.0, vPpg = 0.0;
+        for (let b = 0; b < beatTimes.length; b++) {
+          const dt = t[i] - beatTimes[b];
+          vEcg += 0.14 * Math.exp(-Math.pow((dt + 0.16) / 0.028, 2));
+          vEcg -= 0.16 * Math.exp(-Math.pow((dt + 0.035) / 0.010, 2));
+          vEcg += 1.25 * Math.exp(-Math.pow(dt / 0.013, 2));
+          vEcg -= 0.26 * Math.exp(-Math.pow((dt - 0.032) / 0.012, 2));
+          vEcg += 0.28 * Math.exp(-Math.pow((dt - 0.22) / 0.048, 2));
+
+          const dtPpg = t[i] - (beatTimes[b] + PTT_SEC);
+          if (dtPpg > -0.15 && dtPpg < 0.65) {
+            vPpg += 0.85 * Math.exp(-Math.pow(dtPpg / 0.075, 2))
+                  + 0.34 * Math.exp(-Math.pow((dtPpg - 0.21) / 0.095, 2));
+          }
+        }
+        ecgClean[i] = vEcg;
+        ppgClean[i] = vPpg;
+      }
+      for (let b = 0; b < beatTimes.length; b++) {
+        rPeakIndices.push(Math.round(beatTimes[b] * FS));
+      }
+    }
+
+    const emgBase = new Float64Array(N);
+    function initEmgNoise() {
+      let seed = 1337;
+      for (let i = 0; i < N; i++) {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        const u1 = (seed / 4294967296) || 1e-7;
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        const u2 = seed / 4294967296;
+        const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+        emgBase[i] = 0.55 * z * (0.6 + 0.4 * Math.sin(2 * Math.PI * 1.2 * (i / FS)))
+                   + 0.45 * Math.sin(2 * Math.PI * 68 * (i / FS) + z * 0.5)
+                   + 0.35 * Math.sin(2 * Math.PI * 115 * (i / FS));
+      }
+    }
+
+    function applyBiquad(x, b0, b1, b2, a1, a2, zeroPhase = true) {
+      const y = new Float64Array(x.length);
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let n = 0; n < x.length; n++) {
+        const out = b0 * x[n] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+        y[n] = out;
+        x2 = x1; x1 = x[n];
+        y2 = y1; y1 = out;
+      }
+      if (!zeroPhase) return y;
+      const yRev = new Float64Array(x.length);
+      x1 = 0; x2 = 0; y1 = 0; y2 = 0;
+      for (let n = x.length - 1; n >= 0; n--) {
+        const out = b0 * y[n] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+        yRev[n] = out;
+        x2 = x1; x1 = y[n];
+        y2 = y1; y1 = out;
+      }
+      return yRev;
+    }
+
+    function butterworth2nd(fc, fs, type) {
+      const w0 = Math.tan(Math.PI * fc / fs);
+      const k1 = Math.SQRT2 * w0;
+      const k2 = w0 * w0;
+      const a0 = 1 + k1 + k2;
+      if (type === 'hp') {
+        return { b0: 1 / a0, b1: -2 / a0, b2: 1 / a0, a1: 2 * (k2 - 1) / a0, a2: (1 - k1 + k2) / a0 };
+      }
+      return { b0: k2 / a0, b1: 2 * k2 / a0, b2: k2 / a0, a1: 2 * (k2 - 1) / a0, a2: (1 - k1 + k2) / a0 };
+    }
+
+    const M_FIR = 180;
+    const hFir40 = new Float64Array(M_FIR + 1);
+    function initFirCoeffs() {
+      const wc = 2 * Math.PI * 40.0 / FS;
+      const half = M_FIR / 2;
+      let sum = 0;
+      for (let n = 0; n <= M_FIR; n++) {
+        const k = n - half;
+        const sinc = (k === 0) ? (wc / Math.PI) : (Math.sin(wc * k) / (Math.PI * k));
+        const win = 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / M_FIR);
+        hFir40[n] = sinc * win;
+        sum += hFir40[n];
+      }
+      for (let n = 0; n <= M_FIR; n++) hFir40[n] /= sum;
+    }
+
+    function applyLinearPhaseFir(x) {
+      const y = new Float64Array(x.length);
+      const half = M_FIR / 2;
+      for (let n = 0; n < x.length; n++) {
+        let acc = 0;
+        for (let k = 0; k <= M_FIR; k++) {
+          const idx = Math.min(Math.max(n + half - k, 0), x.length - 1);
+          acc += hFir40[k] * x[idx];
+        }
+        y[n] = acc;
+      }
+      return y;
+    }
+
+    function computeSpectrum(x, numBins = 175) {
+      const freqs = new Float64Array(numBins + 1);
+      const mags = new Float64Array(numBins + 1);
+      for (let f = 0; f <= numBins; f++) {
+        freqs[f] = f;
+        const w = (2 * Math.PI * f) / FS;
+        let re = 0, im = 0;
+        const cosW = Math.cos(w), sinW = Math.sin(w);
+        let c = 1.0, s = 0.0;
+        for (let n = 0; n < x.length; n++) {
+          re += x[n] * c;
+          im -= x[n] * s;
+          const nextC = c * cosW - s * sinW;
+          s = c * sinW + s * cosW;
+          c = nextC;
+        }
+        const scale = (f === 0 || f === FS / 2) ? (1.0 / x.length) : (2.0 / x.length);
+        mags[f] = Math.sqrt(re * re + im * im) * scale;
+      }
+      return { freqs, mags };
+    }
+
+    function clearActivePreset() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function setViewMode(mode, btnEl) {
+      currentView = mode;
+      if (btnEl) {
+        btnEl.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const pEcg = document.getElementById('panel-ecg');
+      const pFft = document.getElementById('panel-fft');
+      const pZp = document.getElementById('panel-zplane');
+      const pPpg = document.getElementById('panel-ppg');
+
+      if (mode === 'primary') {
+        pEcg.classList.remove('hidden');
+        pFft.classList.remove('hidden');
+        pZp.classList.add('hidden');
+        pPpg.classList.add('hidden');
+      } else if (mode === 'zplane_ppg') {
+        pEcg.classList.add('hidden');
+        pFft.classList.add('hidden');
+        pZp.classList.remove('hidden');
+        pPpg.classList.remove('hidden');
+      } else {
+        pEcg.classList.remove('hidden');
+        pFft.classList.remove('hidden');
+        pZp.classList.remove('hidden');
+        pPpg.classList.remove('hidden');
+      }
+      updateSimulation();
+    }
+
+    function applyPreset(name, btnEl) {
+      if (btnEl) {
+        clearActivePreset();
+        btnEl.classList.add('active');
+      }
+      const chkHpf = document.getElementById('chk-hpf');
+      const chkNotch = document.getElementById('chk-notch');
+      const rngPoleR = document.getElementById('rng-pole-r');
+      const selLpf = document.getElementById('sel-lpf');
+      const rngBits = document.getElementById('rng-bits');
+      const selDecim = document.getElementById('sel-decim');
+      const chkAA = document.getElementById('chk-antialias');
+
+      document.getElementById('rng-bw').value = 0.45;
+      document.getElementById('rng-pli').value = 0.30;
+      document.getElementById('rng-emg').value = 0.12;
+
+      if (name === 'optimal') {
+        chkHpf.checked = true;
+        chkNotch.checked = true;
+        rngPoleR.value = 0.960;
+        selLpf.value = 'iir_zero';
+        rngBits.value = 16;
+        selDecim.value = '1';
+        chkAA.checked = true;
+      } else if (name === 'raw') {
+        chkHpf.checked = false;
+        chkNotch.checked = false;
+        rngPoleR.value = 0.960;
+        selLpf.value = 'none';
+        rngBits.value = 16;
+        selDecim.value = '1';
+        chkAA.checked = false;
+      } else if (name === 'aliasing') {
+        chkHpf.checked = true;
+        chkNotch.checked = false;
+        rngPoleR.value = 0.960;
+        selLpf.value = 'none';
+        rngBits.value = 16;
+        selDecim.value = '6';
+        chkAA.checked = false;
+      } else if (name === 'quant3bit') {
+        chkHpf.checked = true;
+        chkNotch.checked = true;
+        rngPoleR.value = 0.960;
+        selLpf.value = 'iir_zero';
+        rngBits.value = 3;
+        selDecim.value = '1';
+        chkAA.checked = true;
+      } else if (name === 'unstable') {
+        chkHpf.checked = true;
+        chkNotch.checked = true;
+        rngPoleR.value = 1.010;
+        selLpf.value = 'iir_zero';
+        rngBits.value = 16;
+        selDecim.value = '1';
+        chkAA.checked = true;
+        setViewMode('all', document.querySelectorAll('.tab-btn')[2]);
+        return;
+      }
+      updateSimulation();
+    }
+
+    var updateSimulation = function () {
+      const useHpf = document.getElementById('chk-hpf').checked;
+      const useNotch = document.getElementById('chk-notch').checked;
+      const poleR = parseFloat(document.getElementById('rng-pole-r').value);
+      const lpfMode = document.getElementById('sel-lpf').value;
+      const bits = parseInt(document.getElementById('rng-bits').value, 10);
+      const decimM = parseInt(document.getElementById('sel-decim').value, 10);
+      const useAA = document.getElementById('chk-antialias').checked;
+      const bwAmp = parseFloat(document.getElementById('rng-bw').value);
+      const pliAmp = parseFloat(document.getElementById('rng-pli').value);
+      const emgAmp = parseFloat(document.getElementById('rng-emg').value);
+
+      const levels = Math.pow(2, bits);
+      const vMax = 1.44;
+      const delta = (2 * vMax) / levels;
+      document.getElementById('lbl-bits').textContent = `${bits}-bit (${levels.toLocaleString()} lvls)`;
+      document.getElementById('lbl-pole-r').textContent = `r = ${poleR.toFixed(3)}`;
+
+      const ecgRaw = new Float64Array(N);
+      for (let i = 0; i < N; i++) {
+        const bw = bwAmp * (0.75 * Math.sin(2 * Math.PI * 0.24 * t[i] + 0.4) + 0.25 * Math.cos(2 * Math.PI * 0.10 * t[i]));
+        const pli = pliAmp * (Math.sin(2 * Math.PI * 50.0 * t[i] + 0.3) + 0.25 * Math.sin(2 * Math.PI * 150.0 * t[i]));
+        const emg = emgAmp * emgBase[i];
+        ecgRaw[i] = ecgClean[i] + bw + pli + emg;
+      }
+
+      let sigPowerClean = 0, qErrPower = 0;
+      const ecgWork = new Float64Array(N);
+      for (let i = 0; i < N; i++) {
+        const xc = Math.max(-vMax, Math.min(vMax - delta, ecgClean[i]));
+        const xqClean = (Math.floor((xc + vMax) / delta) + 0.5) * delta - vMax;
+        sigPowerClean += ecgClean[i] * ecgClean[i];
+        qErrPower += Math.pow(xqClean - ecgClean[i], 2);
+
+        const xr = Math.max(-vMax * 1.8, Math.min(vMax * 1.8 - delta, ecgRaw[i]));
+        ecgWork[i] = (Math.floor((xr + vMax * 1.8) / delta) + 0.5) * delta - vMax * 1.8;
+      }
+      const sqnrDb = 10 * Math.log10(sigPowerClean / Math.max(qErrPower, 1e-16));
+
+      let sigAfterSampling = ecgWork;
+      const fsPrime = FS / decimM;
+      const fNyqPrime = fsPrime / 2;
+      const aliasBanner = document.getElementById('aliasing-banner');
+
+      if (decimM > 1) {
+        let preDecim = ecgWork;
+        if (useAA) {
+          const fcAA = Math.min(26.0, 0.85 * fNyqPrime);
+          const bqAA = butterworth2nd(fcAA, FS, 'lp');
+          preDecim = applyBiquad(applyBiquad(ecgWork, bqAA.b0, bqAA.b1, bqAA.b2, bqAA.a1, bqAA.a2, true), bqAA.b0, bqAA.b1, bqAA.b2, bqAA.a1, bqAA.a2, true);
+          aliasBanner.className = 'text-[11px] text-teal-700 font-medium';
+          aliasBanner.textContent = `Anti-Aliased before ↓${decimM} (50 Hz removed)`;
+        } else {
+          const fAlias = Math.abs(50.0 - Math.round(50.0 / fsPrime) * fsPrime);
+          aliasBanner.className = 'text-[11px] text-rose-600 font-semibold';
+          aliasBanner.textContent = `Aliasing: 50 Hz folds to ${fAlias.toFixed(0)} Hz!`;
+        }
+        const nSub = Math.floor(N / decimM);
+        const ySub = new Float64Array(nSub);
+        for (let k = 0; k < nSub; k++) ySub[k] = preDecim[k * decimM];
+
+        sigAfterSampling = new Float64Array(N);
+        for (let i = 0; i < N; i++) {
+          const u = i / decimM;
+          const kMin = Math.max(0, Math.floor(u) - 18);
+          const kMax = Math.min(nSub - 1, Math.floor(u) + 18);
+          let acc = 0;
+          for (let k = kMin; k <= kMax; k++) {
+            const x = u - k;
+            const sinc = (Math.abs(x) < 1e-9) ? 1.0 : Math.sin(Math.PI * x) / (Math.PI * x);
+            acc += ySub[k] * sinc;
+          }
+          sigAfterSampling[i] = acc;
+        }
+      } else {
+        aliasBanner.className = 'text-[11px] text-slate-500';
+        aliasBanner.textContent = 'Nyquist satisfied (fN = 180 Hz > fmax).';
+      }
+
+      let yStage1 = sigAfterSampling;
+      if (useHpf) {
+        const hp = butterworth2nd(0.5, FS, 'hp');
+        yStage1 = applyBiquad(applyBiquad(sigAfterSampling, hp.b0, hp.b1, hp.b2, hp.a1, hp.a2, true), hp.b0, hp.b1, hp.b2, hp.a1, hp.a2, true);
+      }
+
+      const w0 = (2 * Math.PI * 50.0) / FS;
+      const cosW0 = Math.cos(w0);
+      let yStage2 = yStage1;
+      if (useNotch) {
+        if (poleR < 0.999) {
+          // Stable: zero-phase (forward-backward) notch, as in the Python pipeline.
+          const g0 = (1 - 2 * poleR * cosW0 + poleR * poleR) / (2 - 2 * cosW0);
+          yStage2 = applyBiquad(yStage1, g0, -2 * g0 * cosW0, g0, -2 * poleR * cosW0, poleR * poleR, true);
+        } else {
+          // |p| >= 1: run the real causal recursion y[n] = b·x - a1·y[n-1] - a2·y[n-2].
+          // Marginal (r = 1) rings forever; r > 1 diverges geometrically (∝ rⁿ).
+          // Gain is normalised at DC with the stable r = 0.96 design so only the poles change.
+          const g0 = (1 - 2 * 0.96 * cosW0 + 0.96 * 0.96) / (2 - 2 * cosW0);
+          yStage2 = applyBiquad(yStage1, g0, -2 * g0 * cosW0, g0, -2 * poleR * cosW0, poleR * poleR, false);
+        }
+      }
+      let yFiltered = yStage2;
+      if (lpfMode === 'iir_zero') {
+        const lp = butterworth2nd(40.0, FS, 'lp');
+        yFiltered = applyBiquad(applyBiquad(yStage2, lp.b0, lp.b1, lp.b2, lp.a1, lp.a2, true), lp.b0, lp.b1, lp.b2, lp.a1, lp.a2, true);
+      } else if (lpfMode === 'fir_linear') {
+        yFiltered = applyLinearPhaseFir(yStage2);
+      }
+
+      // Fidelity metrics are computed on AC-coupled (mean-removed) signals: the 0.5 Hz
+      // HPF deliberately removes DC, which carries no diagnostic information, so a DC
+      // offset must not be scored as noise.
+      let meanClean = 0, meanFilt = 0, meanRaw = 0;
+      for (let i = 0; i < N; i++) { meanClean += ecgClean[i]; meanFilt += yFiltered[i]; meanRaw += ecgRaw[i]; }
+      meanClean /= N; meanFilt /= N; meanRaw /= N;
+      let rawErrPow = 0, filtErrPow = 0, sigPowerAC = 0;
+      for (let i = 0; i < N; i++) {
+        const c = ecgClean[i] - meanClean;
+        sigPowerAC += c * c;
+        rawErrPow += Math.pow((ecgRaw[i] - meanRaw) - c, 2);
+        filtErrPow += Math.pow((yFiltered[i] - meanFilt) - c, 2);
+      }
+      let cov = 0, varC = 0, varF = 0;
+      for (let i = 0; i < N; i++) {
+        const dc = ecgClean[i] - meanClean;
+        const df = yFiltered[i] - meanFilt;
+        cov += dc * df; varC += dc * dc; varF += df * df;
+      }
+      const corrR = cov / Math.sqrt(Math.max(varC * varF, 1e-16));
+      const snrRaw = 10 * Math.log10(sigPowerAC / Math.max(rawErrPow, 1e-12));
+      const snrOut = 10 * Math.log10(sigPowerAC / Math.max(filtErrPow, 1e-12));
+      const dSnr = snrOut - snrRaw;
+      const rmse = Math.sqrt(filtErrPow / N);
+
+      const yDeriv = new Float64Array(N);
+      for (let n = 4; n < N; n++) {
+        yDeriv[n] = (FS / 8.0) * (yFiltered[n] + 2 * yFiltered[n - 1] - 2 * yFiltered[n - 3] - yFiltered[n - 4]);
+      }
+      const ySq = new Float64Array(N);
+      for (let n = 0; n < N; n++) ySq[n] = yDeriv[n] * yDeriv[n];
+
+      const NW = 54;
+      const yMwi = new Float64Array(N);
+      let winSum = 0;
+      for (let n = 0; n < N; n++) {
+        winSum += ySq[n];
+        if (n >= NW) winSum -= ySq[n - NW];
+        yMwi[n] = winSum / NW;
+      }
+
+      let maxMwi = 0;
+      for (let n = 0; n < N; n++) if (yMwi[n] > maxMwi) maxMwi = yMwi[n];
+      const thr = 0.28 * maxMwi;
+      const detectedPeaks = [];
+      const minRefractory = Math.round(0.24 * FS);
+      let lastPeak = -minRefractory;
+      for (let n = 15; n < N - 15; n++) {
+        if (yMwi[n] > thr && yMwi[n] >= yMwi[n - 1] && yMwi[n] >= yMwi[n + 1]) {
+          if (n - lastPeak >= minRefractory) {
+            let bestIdx = n, bestVal = -1e9;
+            for (let k = Math.max(0, n - 35); k <= Math.min(N - 1, n + 10); k++) {
+              if (yFiltered[k] > bestVal) { bestVal = yFiltered[k]; bestIdx = k; }
+            }
+            detectedPeaks.push(bestIdx);
+            lastPeak = bestIdx;
+          }
+        }
+      }
+
+      const tol = Math.round(0.08 * FS);
+      let tp = 0;
+      const usedDet = new Set();
+      for (let g = 0; g < rPeakIndices.length; g++) {
+        for (let d = 0; d < detectedPeaks.length; d++) {
+          if (!usedDet.has(d) && Math.abs(detectedPeaks[d] - rPeakIndices[g]) <= tol) {
+            tp++; usedDet.add(d); break;
+          }
+        }
+      }
+      const fp = detectedPeaks.length - tp;
+      const fn = rPeakIndices.length - tp;
+      const f1 = (2 * tp) / Math.max(2 * tp + fp + fn, 1) * 100;
+
+      // Update KPI Strip
+      const elSnr = document.getElementById('kpi-snr');
+      elSnr.textContent = (snrOut >= 0 ? '+' : '') + snrOut.toFixed(2) + ' dB';
+      elSnr.className = 'kpi-val text-2xl font-bold mt-1 ' + (snrOut > 10 ? 'text-teal-700' : (snrOut > 0 ? 'text-amber-600' : 'text-rose-600'));
+      document.getElementById('kpi-dsnr').textContent = `ΔSNR Gain: ${dSnr >= 0 ? '+' : ''}${dSnr.toFixed(2)} dB`;
+      document.getElementById('kpi-rmse').textContent = rmse > 10 ? 'Diverged' : `${rmse.toFixed(3)} mV`;
+      document.getElementById('kpi-sqnr').textContent = `r = ${corrR.toFixed(3)} • ${bits}-bit (SQNR ${sqnrDb.toFixed(1)} dB)`;
+
+      const elStab = document.getElementById('kpi-stability');
+      const bwHz = ((1 - poleR) / Math.PI) * FS;
+      if (poleR < 0.999) {
+        elStab.textContent = 'BIBO Stable';
+        elStab.className = 'kpi-val text-2xl font-bold text-teal-700 mt-1';
+        document.getElementById('kpi-notch-bw').textContent = `r = ${poleR.toFixed(2)} < 1 • BW = ${bwHz.toFixed(2)} Hz`;
+      } else if (poleR <= 1.002) {
+        elStab.textContent = 'Marginal (|p|=1)';
+        elStab.className = 'kpi-val text-2xl font-bold text-amber-600 mt-1';
+        document.getElementById('kpi-notch-bw').textContent = 'Poles on Unit Circle (Undamped)';
+      } else {
+        elStab.textContent = 'Unstable (|p|>1)';
+        elStab.className = 'kpi-val text-2xl font-bold text-rose-600 mt-1';
+        document.getElementById('kpi-notch-bw').textContent = `r = ${poleR.toFixed(3)} > 1 (Divergent!)`;
+      }
+
+      const elF1 = document.getElementById('kpi-f1');
+      elF1.textContent = `${f1.toFixed(1)}% F₁`;
+      elF1.className = 'kpi-val text-2xl font-bold mt-1 ' + (f1 >= 99 ? 'text-teal-700' : 'text-amber-600');
+      let hrText = 'HR: — BPM';
+      if (detectedPeaks.length >= 2) {
+        const rr = (detectedPeaks[detectedPeaks.length - 1] - detectedPeaks[0]) / (detectedPeaks.length - 1) / FS;
+        hrText = `HR: ${(60 / rr).toFixed(1)} BPM`;
+      }
+      document.getElementById('kpi-hr').textContent = `${hrText} • ${tp}/${rPeakIndices.length} beats${fp ? ` (${fp} FP)` : ''}`;
+
+      if (!document.getElementById('panel-ecg').classList.contains('hidden')) {
+        drawEcgCanvas(ecgRaw, ecgClean, yFiltered, detectedPeaks);
+      }
+      if (!document.getElementById('panel-fft').classList.contains('hidden')) {
+        const specRaw = computeSpectrum(sigAfterSampling, 175);
+        const specFilt = computeSpectrum(yFiltered, 175);
+        drawFftCanvas(specRaw, specFilt, decimM, useAA);
+      }
+      if (!document.getElementById('panel-zplane').classList.contains('hidden')) {
+        drawZPlaneCanvas(poleR, w0);
+      }
+      if (!document.getElementById('panel-ppg').classList.contains('hidden')) {
+        drawPpgCanvas(yMwi, thr, ppgClean);
+      }
+    }
+
+    function prepareCanvas(id) {
+      const canvas = document.getElementById(id);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawEcgCanvas(ecgRaw, ecgClean, yFiltered, detectedPeaks) {
+      const { ctx, w, h } = prepareCanvas('canvas-ecg');
+      ctx.clearRect(0, 0, w, h);
+      const padL = 42, padR = 16, padT = 16, padB = 28;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const yMin = -0.95, yMax = 1.65;
+      const mapX = (i) => padL + (i / (N - 1)) * pw;
+      const mapY = (v) => padT + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let gv = -0.5; gv <= 1.5; gv += 0.5) {
+        const y = mapY(gv);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(gv.toFixed(1), padL - 7, y + 3);
+      }
+      for (let s = 0; s <= 4; s++) {
+        const x = padL + (s / 4) * pw;
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.fillText(s.toFixed(1) + ' s', x, h - 8);
+      }
+
+      // Raw signal
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = mapX(i), y = mapY(Math.max(yMin, Math.min(yMax, ecgRaw[i])));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Clean ground truth
+      ctx.strokeStyle = '#0d9488';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = mapX(i), y = mapY(ecgClean[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Filtered output
+      ctx.strokeStyle = '#0f4c81';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = mapX(i), y = mapY(Math.max(yMin, Math.min(yMax, yFiltered[i])));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Detected R-peaks
+      ctx.fillStyle = '#e11d48';
+      for (let p of detectedPeaks) {
+        const x = mapX(p), y = mapY(Math.max(yMin, Math.min(yMax, yFiltered[p])));
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill();
+      }
+    }
+
+    function drawFftCanvas(specRaw, specFilt, decimM, useAA) {
+      const { ctx, w, h } = prepareCanvas('canvas-fft');
+      ctx.clearRect(0, 0, w, h);
+      const padL = 42, padR = 16, padT = 16, padB = 28;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const maxF = 175, maxMag = 0.25;
+      const mapX = (f) => padL + (f / maxF) * pw;
+      const mapY = (m) => padT + ph - (Math.min(m, maxMag) / maxMag) * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let gm = 0; gm <= 0.25; gm += 0.05) {
+        const y = mapY(gm);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(gm.toFixed(2), padL - 7, y + 3);
+      }
+      for (let f = 0; f <= 175; f += 25) {
+        const x = mapX(f);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.fillText(f + ' Hz', x, h - 8);
+      }
+
+      ctx.strokeStyle = 'rgba(225, 29, 72, 0.48)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (let f = 0; f <= maxF; f++) {
+        const x = mapX(f), y = mapY(specRaw.mags[f]);
+        if (f === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#0f4c81';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      for (let f = 0; f <= maxF; f++) {
+        const x = mapX(f), y = mapY(specFilt.mags[f]);
+        if (f === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.font = '600 10.5px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      if (decimM === 6 && !useAA) {
+        ctx.fillStyle = '#d97706';
+        ctx.fillText('← 10 Hz Alias (|50 − 60| Hz)', mapX(11), mapY(0.16));
+      } else {
+        ctx.fillStyle = '#64748b';
+        ctx.fillText('50 Hz PLI Null', mapX(52), padT + 15);
+      }
+    }
+
+    function drawZPlaneCanvas(poleR, w0) {
+      const { ctx, w, h } = prepareCanvas('canvas-zplane');
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.26, cy = h * 0.48;
+      const radius = Math.min(w * 0.20, h * 0.36);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - radius * 1.25, cy); ctx.lineTo(cx + radius * 1.25, cy);
+      ctx.moveTo(cx, cy - radius * 1.25); ctx.lineTo(cx, cy + radius * 1.25);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#64748b';
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, 2 * Math.PI); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const zx = Math.cos(w0), zy = Math.sin(w0);
+      ctx.strokeStyle = '#0f4c81';
+      ctx.lineWidth = 2;
+      for (let s of [1, -1]) {
+        ctx.beginPath(); ctx.arc(cx + zx * radius, cy - s * zy * radius, 5, 0, 2 * Math.PI); ctx.stroke();
+      }
+
+      const px = poleR * Math.cos(w0), py = poleR * Math.sin(w0);
+      ctx.strokeStyle = poleR < 1.0 ? '#0d9488' : '#e11d48';
+      ctx.lineWidth = 2;
+      for (let s of [1, -1]) {
+        const x = cx + px * radius, y = cy - s * py * radius;
+        ctx.beginPath();
+        ctx.moveTo(x - 5, y - 5); ctx.lineTo(x + 5, y + 5);
+        ctx.moveTo(x - 5, y + 5); ctx.lineTo(x + 5, y - 5);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '10.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(w < 520 ? '|z| = 1' : 'Unit Circle |z| = 1', cx, h - 10);
+
+      const rx0 = w * 0.52, rx1 = w - 16;
+      const rw = rx1 - rx0, rh = h - 42;
+      const ryMid = 16 + rh / 2;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(rx0, ryMid); ctx.lineTo(rx1, ryMid); ctx.stroke();
+
+      ctx.strokeStyle = poleR < 1.0 ? '#0d9488' : (poleR <= 1.002 ? '#d97706' : '#e11d48');
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      const nImp = 90;
+      for (let n = 0; n < nImp; n++) {
+        const x = rx0 + (n / (nImp - 1)) * rw;
+        const val = Math.pow(poleR, n) * Math.sin(w0 * n + 0.4);
+        const clamped = Math.max(-1.3, Math.min(1.3, val));
+        const y = ryMid - (clamped / 1.35) * (rh / 2);
+        if (n === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#475569';
+      ctx.fillText(w < 520 ? `h[n] ∝ (${poleR.toFixed(3)})ⁿ sin(ω₀n)` : `Impulse Response h[n] ∝ (${poleR.toFixed(3)})ⁿ sin(ω₀n)`, rx0 + rw / 2, h - 10);
+    }
+
+    function drawPpgCanvas(yMwi, thr, ppgClean) {
+      const { ctx, w, h } = prepareCanvas('canvas-ppg');
+      ctx.clearRect(0, 0, w, h);
+      const padL = 42, padR = 16, padT = 16, padB = 28;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      let maxMwi = 1e-6;
+      for (let i = 0; i < N; i++) if (yMwi[i] > maxMwi) maxMwi = yMwi[i];
+      const mapX = (i) => padL + (i / (N - 1)) * pw;
+      const mapY = (normVal) => padT + ph - normVal * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let s = 0; s <= 4; s++) {
+        const x = padL + (s / 4) * pw;
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(s.toFixed(1) + ' s', x, h - 8);
+      }
+
+      ctx.strokeStyle = '#0d9488';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = mapX(i), y = mapY(Math.min(1.0, ppgClean[i] * 0.95));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = mapX(i), y = mapY(yMwi[i] / maxMwi);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const yThr = mapY(thr / maxMwi);
+      ctx.strokeStyle = 'rgba(225, 29, 72, 0.65)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, yThr); ctx.lineTo(w - padR, yThr); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Coalesce rapid slider drags into one redraw per animation frame (smooth on phones).
+    const runSimulation = updateSimulation;
+    let rafPending = false;
+    updateSimulation = function () {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => { rafPending = false; runSimulation(); });
+    };
+
+    // Redraw only when the width really changes: mobile browsers fire 'resize'
+    // whenever the address bar shows/hides during scrolling.
+    let lastWidth = window.innerWidth, resizeTimer = null;
+    function onViewportChange() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; updateSimulation(); }
+      }, 120);
+    }
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('orientationchange', () => { lastWidth = -1; onViewportChange(); });
+
+    initCleanSignals();
+    initEmgNoise();
+    initFirCoeffs();
+    updateSimulation();
+  </script>
+</body>
+</html>

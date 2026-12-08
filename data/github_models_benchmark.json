@@ -1,0 +1,168 @@
+{
+  "nominal_snr_db": -5.98,
+  "models_comparison": [
+    {
+      "model": "berndporr/py-ecg-detectors (Causal Pan-Tompkins)",
+      "TP": 17,
+      "FP": 72,
+      "FN": 61,
+      "sensitivity_pct": 21.79,
+      "precision_pct": 19.1,
+      "f1_score_pct": 20.36,
+      "timing_mae_ms": 66.83,
+      "hr_mae_bpm": 14.89,
+      "runtime_ms": 3.0
+    },
+    {
+      "model": "berndporr/py-ecg-detectors (Hamilton 2002)",
+      "TP": 78,
+      "FP": 0,
+      "FN": 0,
+      "sensitivity_pct": 100.0,
+      "precision_pct": 100.0,
+      "f1_score_pct": 100.0,
+      "timing_mae_ms": 7.44,
+      "hr_mae_bpm": 0.28,
+      "runtime_ms": 3.57
+    },
+    {
+      "model": "berndporr/py-ecg-detectors (Christov 2004)",
+      "TP": 78,
+      "FP": 0,
+      "FN": 0,
+      "sensitivity_pct": 100.0,
+      "precision_pct": 100.0,
+      "f1_score_pct": 100.0,
+      "timing_mae_ms": 2.07,
+      "hr_mae_bpm": 0.28,
+      "runtime_ms": 2.23
+    },
+    {
+      "model": "paulvangentcom/HeartPy (Adaptive Rolling-Mean)",
+      "TP": 58,
+      "FP": 67,
+      "FN": 20,
+      "sensitivity_pct": 74.36,
+      "precision_pct": 46.4,
+      "f1_score_pct": 57.14,
+      "timing_mae_ms": 8.96,
+      "hr_mae_bpm": 42.05,
+      "runtime_ms": 50.63
+    },
+    {
+      "model": "Upgraded Academic Pipeline (Zero-Phase IIR+Notch+PT)",
+      "TP": 78,
+      "FP": 0,
+      "FN": 0,
+      "sensitivity_pct": 100.0,
+      "precision_pct": 100.0,
+      "f1_score_pct": 100.0,
+      "timing_mae_ms": 0.14,
+      "hr_mae_bpm": 0.04,
+      "runtime_ms": 13.14
+    }
+  ],
+  "snr_sweep_grid_db": [
+    -10.0,
+    -5.0,
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0
+  ],
+  "sweep_f1_pct": {
+    "berndporr/py-ecg-detectors (Causal Pan-Tompkins)": [
+      18.18,
+      18.87,
+      7.69,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "berndporr/py-ecg-detectors (Hamilton 2002)": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "berndporr/py-ecg-detectors (Christov 2004)": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "paulvangentcom/HeartPy (Adaptive Rolling-Mean)": [
+      57.43,
+      59.18,
+      87.43,
+      95.71,
+      97.5,
+      98.11,
+      98.09
+    ],
+    "Upgraded Academic Pipeline (Zero-Phase IIR+Notch+PT)": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "sweep_timing_mae_ms": {
+    "berndporr/py-ecg-detectors (Causal Pan-Tompkins)": [
+      59.84,
+      71.85,
+      75.93,
+      NaN,
+      NaN,
+      NaN,
+      NaN
+    ],
+    "berndporr/py-ecg-detectors (Hamilton 2002)": [
+      8.69,
+      7.37,
+      7.51,
+      7.51,
+      7.44,
+      7.41,
+      7.44
+    ],
+    "berndporr/py-ecg-detectors (Christov 2004)": [
+      2.99,
+      1.85,
+      1.35,
+      0.93,
+      0.5,
+      0.36,
+      0.28
+    ],
+    "paulvangentcom/HeartPy (Adaptive Rolling-Mean)": [
+      10.63,
+      3.64,
+      1.37,
+      0.93,
+      0.5,
+      0.36,
+      0.29
+    ],
+    "Upgraded Academic Pipeline (Zero-Phase IIR+Notch+PT)": [
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.11,
+      0.11
+    ]
+  }
+}
